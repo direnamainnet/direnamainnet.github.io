@@ -2,61 +2,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Direna Health Support</title>
-
-    <meta http-equiv="refresh" content="0;url=https://direnahealthsupp3674.pinet.com">
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f8f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            text-align: center;
-        }
-
-        .container {
-            padding: 30px;
-        }
-
-        h1 {
-            color: #16834a;
-        }
-
-        p {
-            color: #555;
-        }
-
-        a {
-            display: inline-block;
-            padding: 15px 28px;
-            background: #16834a;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direna Health Support</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .container { padding: 30px; }
+    h1 { color: #16834a; }
+    p { color: #555; }
+    a {
+      display: inline-block;
+      padding: 15px 28px;
+      background: #16834a;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <h1>Direna Health Support</h1>
+    <p>Afya iliyobora ni utajiri wa kweli.</p>
+    <p>Welcome to Direna Health Support App.</p>
+    <a href="https://direnahealthsupp3674.pinet.com">
+      OPEN DIRENA HEALTH SUPPORT APP
+    </a>
+  </div>
 
-    <div class="container">
-        <h1>Direna Health Support</h1>
+  <script>
+    const path = window.location.pathname;
 
-        <p>Afya iliyobora ni utajiri wa kweli.</p>
-
-        <p>Welcome to Direna Health Support App.</p>
-
-        <a href="https://direnahealthsupp3674.pinet.com">
-            OPEN DIRENA HEALTH SUPPORT APP
-        </a>
-    </div>
-
+    if (path === "/signin/callback") {
+      document.querySelector(".container").innerHTML =
+        "<h1>Pi Sign-In Callback</h1>" +
+        "<p>Authentication callback received.</p>" +
+        "<p>Please return to the DHS app.</p>";
+    } else if (path === "/" || path === "/index.html") {
+      window.location.replace(
+        "https://direnahealthsupp3674.pinet.com"
+      );
+    }
+  </script>
 </body>
 </html>
