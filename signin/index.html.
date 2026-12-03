@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direna Health Support - Mainnet Sign-In</title>
+</head>
+<body>
+  <h2>Direna Health Support</h2>
+  <p>Mainnet Pi Authentication</p>
+
+  <button id="login">Sign in with Pi</button>
+  <p id="status">Ready to sign in.</p>
+
+  <script>
+    const CLIENT_ID =
+      "d0QhsdlJ6zZFspaI9hiGn-rPeHnffZIgxywtGU0HtUs";
+
+    const REDIRECT_URI =
+      "https://direnamainnet.github.io/signin/callback";
+
+    document.getElementById("login").addEventListener("click", () => {
+      const status = document.getElementById("status");
+      const button = document.getElementById("login");
+
+      try {
+        button.disabled = true;
+        status.textContent = "Opening Pi Sign-In...";
+
+        const state = crypto.randomUUID();
+
+        sessionStorage.setItem("pi_oauth_state", state);
+
+        const url = new URL(
+          "https://accounts.pinet.com/oauth/authorize"
+        );
+
+        url.searchParams.set("response_type", "token");
+        url.searchParams.set("client_id", CLIENT_ID);
+        url.searchParams.set("redirect_uri", REDIRECT_URI);
+        url.searchParams.set("scope", "username wallet_address");
+        url.searchParams.set("state", state);
+
+        window.location.assign(url.toString());
+
+      } catch (error) {
+        status.textContent = error.message;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
