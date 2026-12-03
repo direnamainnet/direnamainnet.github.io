@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DHS Mainnet - Pi Callback</title>
+</head>
+<body>
+  <h2>Direna Health Support</h2>
+  <p id="status">Verifying Mainnet Pi account...</p>
+
+  <script>
+    async function verifyPiUser() {
+      const status = document.getElementById("status");
+
+      const params = new URLSearchParams(
+        window.location.hash.slice(1)
+      );
+
+      const expectedState =
+        sessionStorage.getItem("pi_oauth_state");
+
+      const receivedState = params.get("state");
+      const accessToken = params.get("access_token");
+      const error = params.get("error");
+
+      sessionStorage.removeItem("pi_oauth_state");
+
+      history.replaceState(
+        null, "", window.location.pathname
+      );
+
+      if (!expectedState || receivedState !== expectedState) {
+        status.textContent = "Sign-in state verification failed.";
+        return;
+      }
+
+      if (error) {
+        status.textContent = "Pi Sign-In failed: " + error;
+        return;
+      }
+
+      if (!accessToken) {
+        status.textContent = "No Pi access token received.";
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          "https://api.minepi.com/v2/me",
+          {
+            headers: {
+              Authorization: "Bearer " + accessToken
+            }
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Pi identity verification failed.");
+        }
+
+        const user = await response.json();
+
+        status.textContent =
+          "Mainnet Sign-In Successful!";
+
+        const details = document.createElement("pre");
+        details.textContent =
+          "Pi Username: " + user.username +
+          "\nPi UID: " + user.uid +
+          "\nWallet Address: " +
+          (user.wallet_address || "Not provided");
+
+        document.body.appendChild(details);
+
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    }
+
+    verifyPiUser();
+  </script>
+</body>
+</html>
